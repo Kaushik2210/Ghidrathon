@@ -282,9 +282,6 @@ def wrap_flatprogramapi_functions():
         if attr in __builtins__:
             continue
 
-        if attr.startswith("print"):
-            continue
-
         attr_o = getattr(ghidra.app.script.GhidraScript, attr)
         if not callable(attr_o):
             continue

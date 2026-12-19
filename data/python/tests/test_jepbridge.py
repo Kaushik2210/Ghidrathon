@@ -65,6 +65,18 @@ class TestJepBridge(unittest.TestCase):
         self.assertIsInstance(getGhidraVersion(), str)
         self.assertIsJavaObject(getState())
 
+    def test_ghidra_script_print_methods(self):
+        import builtins
+
+        # Python's own print must not be replaced by GhidraScript.print
+        self.assertEqual(type(builtins.print).__name__, "builtin_function_or_method")
+
+        for name in ("println", "printf", "printerr"):
+            self.assertTrue(callable(getattr(builtins, name)))
+
+        println("test_ghidra_script_print_methods: println")
+        printf("test_ghidra_script_print_methods: %s\n", "printf")
+
     def test_java_excluded_packages(self):
         import pdb
 
